@@ -2,11 +2,16 @@
 using HtmlAgilityPack;
 using System.Diagnostics;
 using System.Globalization;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.Json;
 
 namespace Parser
 {
     public class Program
     {
+        static string latestJson = "[]";
         static void Main()
         {
             CultureInfo ru = new CultureInfo("ru-RU");
@@ -21,7 +26,19 @@ namespace Parser
 
             HttpClient client = new HttpClient();
 
-            //Task.Run();
+            Task.Run(() =>
+            {
+                TcpListener server = new TcpListener(IPAddress.Any, 5000);
+                server.Start();
+                while (true)
+                {
+                    TcpClient client = server.AcceptTcpClient();
+                    NetworkStream stream = client.GetStream();
+
+                    Byte[] data = Encoding.UTF8.GetBytes(latestJson);
+                    stream.Write(data, 0, data.Length);
+                }
+            });
 
             while (true)
             {
@@ -63,7 +80,7 @@ namespace Parser
                     Console.WriteLine($"{title} \n {desc} | {date:dd.MM.yyyy} | {link} ====== {element} ====== \n \n \n");
                     newList.Add(new NewItem(title, desc, date, link, element));
                 }
-
+                latestJson = JsonSerializer.Serialize(newList);
                 Thread.Sleep(second * 1000);
             }
         }
