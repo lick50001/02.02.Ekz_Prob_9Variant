@@ -1,4 +1,9 @@
-﻿using System.Text;
+﻿using Common;
+using System.IO;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -25,7 +30,13 @@ namespace Terminal
         {
             try
             {
+                using TcpClient client = new TcpClient("127.0.0.1", 5000);
+                using NetworkStream stream = client.GetStream();
+                using StreamReader reader = new StreamReader(stream);
                 
+                string json = reader.ReadToEnd();
+                var news = JsonSerializer.Deserialize<List<NewItem>>(json);
+                dataGrid.ItemsSource = news;
             }
             catch (Exception ex)
             {
