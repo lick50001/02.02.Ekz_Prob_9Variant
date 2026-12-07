@@ -32,8 +32,8 @@ namespace Parser
                 server.Start();
                 while (true)
                 {
-                    TcpClient client = server.AcceptTcpClient();
-                    NetworkStream stream = client.GetStream();
+                    using TcpClient client = server.AcceptTcpClient();
+                    using NetworkStream stream = client.GetStream();
 
                     Byte[] data = Encoding.UTF8.GetBytes(latestJson);
                     stream.Write(data, 0, data.Length);
