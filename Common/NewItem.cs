@@ -5,7 +5,7 @@ namespace Common
     public class NewItem
     {
         public string Title { get; set; } = "";
-        public string Descr { get; set; } = "";
+        public string Desc { get; set; } = "";
         public DateTime Date { get; set; }
         public string Link { get; set; } = "";
 
