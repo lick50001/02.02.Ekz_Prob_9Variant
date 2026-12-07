@@ -8,13 +8,15 @@ namespace Common
         public string Desc { get; set; } = "";
         public DateTime Date { get; set; }
         public string Link { get; set; } = "";
+        public string Element { get; set; } = "";
 
-        public NewItem(string title, string desc, DateTime date, string link)
+        public NewItem(string title, string desc, DateTime date, string link, string element)
         {
             Title = title;
             Desc = desc;
             Date = date;
             Link = link;
+            Element = element;
         }
         public NewItem() { }
     }

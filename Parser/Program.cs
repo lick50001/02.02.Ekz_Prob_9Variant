@@ -41,7 +41,7 @@ namespace Parser
                     var DiscNode = card.SelectSingleNode(".//p");
                     var DateNode = card.SelectSingleNode(".//div[contains(@class, 'news__date')]");
                     var LinkNode = card.SelectSingleNode(".//a");
-                    //var ElementNode = card.SelectSingleNode(".//div[contains(@class, 'news__title')]");
+                    var ElementNode = card.SelectSingleNode(".//div[contains(@class, 'badge')]");
 
                     if (TitleNode == null || DiscNode == null || DateNode == null || LinkNode == null)
                         continue;
@@ -51,12 +51,17 @@ namespace Parser
                     string datetext = DateNode.InnerText.Trim();
                     DateTime date = DateTime.Parse(datetext, ru);
                     string link = "https://pspu.ru" + LinkNode.GetAttributeValue("href", "");
+                    string element = "Нет тега";
 
+                    if (ElementNode != null)
+                    {
+                        element = ElementNode.InnerText.Trim();
+                    }
                     if (Date.Day != date.Day || Date.Month != date.Month || Date.Year != date.Year)
                         continue;
 
-                    Console.WriteLine($"{title} \n {desc} | {date:dd.MM.yyyy} | {link} \n \n \n");
-                    newList.Add(new NewItem(title, desc, date, link));
+                    Console.WriteLine($"{title} \n {desc} | {date:dd.MM.yyyy} | {link} ====== {element} ====== \n \n \n");
+                    newList.Add(new NewItem(title, desc, date, link, element));
                 }
 
                 Thread.Sleep(second * 1000);
