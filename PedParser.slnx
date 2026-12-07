@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Common/Common.csproj" />
-  <Project Path="Terminal/Terminal.csproj" Id="b4f7e3fd-8220-4e4f-bf4a-f5d5d6ebe03e" />
+    <Project Path="Parser/Parser.csproj" />
+      <Project Path="Terminal/Terminal.csproj" Id="b4f7e3fd-8220-4e4f-bf4a-f5d5d6ebe03e" />
 </Solution>
