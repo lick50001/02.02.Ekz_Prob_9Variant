@@ -32,7 +32,7 @@ namespace Terminal
             {
                 using TcpClient client = new TcpClient("127.0.0.1", 5000);
                 using NetworkStream stream = client.GetStream();
-                using StreamReader reader = new StreamReader(stream);
+                using StreamReader reader = new StreamReader(stream, Encoding.UTF8);
                 
                 string json = reader.ReadToEnd();
                 var news = JsonSerializer.Deserialize<List<NewItem>>(json);
